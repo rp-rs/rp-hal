@@ -1,8 +1,6 @@
 [package]
-categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc", "development-tools::procedural-macro-helpers"]
 description = "Macros used by rp235x-hal"
 edition = "2021"
-keywords = ["embedded", "hal", "raspberry-pi", "rp235x", "embedded-hal"]
 license = "MIT OR Apache-2.0"
 name = "rp235x-hal-macros"
 readme = "README.md"

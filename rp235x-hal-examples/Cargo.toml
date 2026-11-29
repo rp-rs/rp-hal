@@ -1,13 +1,11 @@
 [package]
-categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc"]
 description = "Examples for the rp235x-hal crate"
 edition = "2021"
-keywords = ["embedded", "hal", "raspberry-pi", "rp235x", "embedded-hal"]
 license = "MIT OR Apache-2.0"
 name = "rp235x-hal-examples"
+publish = false
 repository = "https://github.com/rp-rs/rp-hal"
 rust-version = "1.85"
-version = "0.1.0"
 
 [dependencies]
 # Non-optional dependencies. Keep these sorted by name.
