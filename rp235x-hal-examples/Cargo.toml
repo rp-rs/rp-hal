@@ -5,7 +5,7 @@ license = "MIT OR Apache-2.0"
 name = "rp235x-hal-examples"
 publish = false
 repository = "https://github.com/rp-rs/rp-hal"
-rust-version = "1.85"
+rust-version = "1.88"
 
 [dependencies]
 # Non-optional dependencies. Keep these sorted by name.
