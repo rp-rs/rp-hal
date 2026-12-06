@@ -53,7 +53,7 @@ jobs:
         run: cd ${PACKAGE} && CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo update
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: 1.82
+          toolchain: 1.88
       - name: Install cargo-hack
         run: |
           curl -sSL https://github.com/taiki-e/cargo-hack/releases/download/v0.6.17/cargo-hack-x86_64-unknown-linux-gnu.tar.gz | tar xvzf - -C ~/.cargo/bin
