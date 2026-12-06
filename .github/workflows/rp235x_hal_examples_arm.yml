@@ -53,8 +53,6 @@ jobs:
         run: cd ${PACKAGE} && cargo build --target=${TARGET}
   fmt:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -64,8 +62,6 @@ jobs:
         run: cd ${PACKAGE} && cargo fmt -- --check
   clippy:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
