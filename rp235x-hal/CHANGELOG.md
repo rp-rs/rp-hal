@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `rom_data`: the buffer and region sizes of `flash_op`, `flash_op_ns`, `chain_image` and `explicit_buy` are now `usize`, like the other size arguments. - #1022 @YORROY123
+
 ### Fixed
 
 - Fix `Spi::set_baudrate` picking a prescaler one step too small, which made slow SPI clocks run up to twice as fast as requested. - #1019 @emincan2000

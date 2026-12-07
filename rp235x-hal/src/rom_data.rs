@@ -1070,7 +1070,7 @@ declare_rom_function! {
     /// See datasheet section 5.5.8.2 for more details.
     ///
     /// Supported architectures: ARM-S, RISC-V
-    unsafe fn flash_op(flags: u32, addr: u32, size_bytes: u32, buffer: *mut u8) -> i32 {
+    unsafe fn flash_op(flags: u32, addr: u32, size_bytes: usize, buffer: *mut u8) -> i32 {
         crate::rom_data::rom_table_lookup(*b"FO", crate::rom_data::rt_flags::FUNC_ARM_SEC_RISCV)
     }
 }
@@ -1080,7 +1080,7 @@ declare_rom_function! {
     ///
     /// Supported architectures: ARM-NS
     #[cfg(all(target_arch = "arm", target_os = "none"))]
-    unsafe fn flash_op_ns(flags: u32, addr: u32, size_bytes: u32, buffer: *mut u8) -> i32 {
+    unsafe fn flash_op_ns(flags: u32, addr: u32, size_bytes: usize, buffer: *mut u8) -> i32 {
         crate::rom_data::rom_table_lookup(*b"FO", crate::rom_data::rt_flags::FUNC_ARM_NONSEC)
     }
 }
@@ -1263,7 +1263,7 @@ declare_rom_function! {
     /// See datasheet section 5.5.12.2 for more details.
     ///
     /// Supported architectures: ARM-S, RISC-V
-    unsafe fn chain_image(workarea_base: *mut u8, workarea_size: usize, region_base: i32, region_size: u32) -> i32 {
+    unsafe fn chain_image(workarea_base: *mut u8, workarea_size: usize, region_base: i32, region_size: usize) -> i32 {
         crate::rom_data::rom_table_lookup(*b"CI", crate::rom_data::rt_flags::FUNC_ARM_SEC_RISCV)
     }
 }
@@ -1275,7 +1275,7 @@ declare_rom_function! {
     /// See datasheet section 5.5.12.3 for more details.
     ///
     /// Supported architectures: ARM-S, RISC-V
-    unsafe fn explicit_buy(buffer: *mut u8, buffer_size: u32) -> i32 {
+    unsafe fn explicit_buy(buffer: *mut u8, buffer_size: usize) -> i32 {
         crate::rom_data::rom_table_lookup(*b"EB", crate::rom_data::rt_flags::FUNC_ARM_SEC_RISCV)
     }
 }
