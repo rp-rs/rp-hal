@@ -4,6 +4,10 @@
 //!
 //! It may need to be adapted to your particular board layout and/or pin assignment.
 //!
+//! It toggles GPIO25, which drives the LED on the Pico 2. On the Pico 2 W
+//! the LED is connected to the wireless chip instead, so this example will
+//! not make it blink.
+//!
 //! See the `Cargo.toml` file for Copyright and license details.
 
 #![no_std]

@@ -81,6 +81,9 @@ $ file ./target/thumbv6m-none-eabi/debug/dormant-sleep
 ./target/thumbv6m-none-eabi/debug/dormant-sleep: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), statically linked, with debug_info, not stripped
 ```
 
+**Note: `blinky` toggles GPIO25, which drives the LED on a Pico. On a Pico W the LED is
+connected to the wireless chip, not to the RP2040, so `blinky` will not make it blink.**
+
 You can also 'run' an example, which will invoke [picotool] to flash the RP2040
 over USB. You should install that if you don't have it already; [pre-built
 binaries][picotool-releases] are available for Windows, Linux, and macOS.
