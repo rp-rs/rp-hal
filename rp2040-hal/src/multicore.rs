@@ -92,7 +92,7 @@ pub struct Multicore<'p> {
     cores: [Core<'p>; 2],
 }
 
-/// Data type for a properly aligned stack of N 32-bit (usize) words
+/// Data type for a properly aligned stack of SIZE 32-bit (usize) words
 #[repr(C, align(32))]
 pub struct Stack<const SIZE: usize> {
     /// Memory to be used for the stack
@@ -111,10 +111,10 @@ impl<const SIZE: usize> Default for Stack<SIZE> {
 unsafe impl<const SIZE: usize> Sync for Stack<SIZE> {}
 
 impl<const SIZE: usize> Stack<SIZE> {
-    /// Construct a stack of length SIZE, initialized to 0
+    /// Zero-initializes a stack with a length of SIZE 32-bit (usize) words
     ///
-    /// The minimum allowed SIZE is 64 bytes, but most programs
-    /// will need a significantly larger stack.
+    /// The minimum SIZE is 64 words. This equates to 256 bytes.
+    /// Most programs will need a significantly larger stack.
     pub const fn new() -> Stack<SIZE> {
         const { assert!(SIZE >= 64, "Stack too small") };
         Stack {
@@ -157,7 +157,7 @@ impl<const SIZE: usize> Stack<SIZE> {
 /// It is essentially a range of pointers with these additional guarantees:
 /// The begin / end pointers must define a stack
 /// with proper alignment (at least 8 bytes, preferably 32 bytes)
-/// and sufficient size (64 bytes would be sound but much too little for
+/// and sufficient size (256 bytes would be sound but much too little for
 /// most real-world workloads). The underlying memory must
 /// have a static lifetime and must be owned by the object exclusively.
 /// No mutable references to that memory must exist.
