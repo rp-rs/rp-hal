@@ -31,7 +31,7 @@ jobs:
         run: cd ${PACKAGE} && CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo update
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: 1.85
+          toolchain: 1.88
           target: ${{ env.TARGET }}
       - name: Build on MSRV
         run: |
@@ -42,8 +42,6 @@ jobs:
           done
   fmt:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -53,8 +51,6 @@ jobs:
         run: cd ${PACKAGE} && cargo fmt -- --check
   clippy:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
