@@ -76,6 +76,9 @@ $ rustup target add riscv32imac-unknown-none-elf
 cd rp235x-hal-examples
 ```
 
+**Note: `blinky` toggles GPIO25, which drives the LED on a Pico 2. On a Pico 2 W the LED is
+connected to the wireless chip, not to the RP2350, so `blinky` will not make it blink.**
+
 The most basic method is to use `cargo build` with the `--bin` flag to specify the example you want to
 build. For example, to build the `blinky` example:
 
