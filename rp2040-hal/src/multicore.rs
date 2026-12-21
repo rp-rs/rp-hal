@@ -92,7 +92,7 @@ pub struct Multicore<'p> {
     cores: [Core<'p>; 2],
 }
 
-/// Data type for a properly aligned stack of N 32-bit (usize) words
+/// Data type for a properly aligned stack of SIZE 32-bit (usize) words
 #[repr(C, align(32))]
 pub struct Stack<const SIZE: usize> {
     /// Memory to be used for the stack
@@ -113,8 +113,8 @@ unsafe impl<const SIZE: usize> Sync for Stack<SIZE> {}
 impl<const SIZE: usize> Stack<SIZE> {
     /// Construct a stack of length SIZE, initialized to 0
     ///
-    /// The minimum allowed SIZE is 64 bytes, but most programs
-    /// will need a significantly larger stack.
+    /// The minimum allowed SIZE is 16 words (64 bytes), but
+    /// most programs will need a significantly larger stack.
     pub const fn new() -> Stack<SIZE> {
         const { assert!(SIZE >= 16, "Stack too small") };
         Stack {
