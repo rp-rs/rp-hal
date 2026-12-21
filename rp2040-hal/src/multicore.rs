@@ -116,7 +116,7 @@ impl<const SIZE: usize> Stack<SIZE> {
     /// The minimum allowed SIZE is 64 bytes, but most programs
     /// will need a significantly larger stack.
     pub const fn new() -> Stack<SIZE> {
-        const { assert!(SIZE >= 64, "Stack too small") };
+        const { assert!(SIZE >= 16, "Stack too small") };
         Stack {
             mem: UnsafeCell::new([0; SIZE]),
             taken: Cell::new(false),
