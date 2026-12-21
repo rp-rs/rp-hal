@@ -69,7 +69,7 @@ fn install_stack_guard(stack_limit: *mut usize) {
     // Mask is 1 bit per 32 bytes of the 256 byte range... clear the bit for the segment we want
     let subregion_select = 0xff ^ (1 << ((addr >> 5) & 7));
     unsafe {
-        core.MPU.ctrl.write(5); // enable mpu with background default map
+        core.MPU.ctrl.write(7); // enable mpu with background default map and HFNMIENA set
         const RBAR_VALID: u32 = 0x10;
         core.MPU.rbar.write((addr & !0xff) | RBAR_VALID);
         core.MPU.rasr.write(
