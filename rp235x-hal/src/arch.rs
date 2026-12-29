@@ -5,7 +5,7 @@
 #[cfg(all(target_arch = "arm", target_os = "none"))]
 mod inner {
     #[doc(inline)]
-    pub use cortex_m::asm::{delay, dsb, nop, sev, wfe, wfi};
+    pub use cortex_m::asm::{delay, dmb, dsb, nop, sev, wfe, wfi};
 
     #[doc(inline)]
     pub use cortex_m::interrupt::{disable as interrupt_disable, enable as interrupt_enable};
@@ -107,6 +107,14 @@ mod inner {
             // This is how h3.block is encoded.
             core::arch::asm!("slt x0, x0, x0");
         }
+    }
+
+    /// Data Memory Barrier
+    #[inline(always)]
+    pub fn dmb() {
+        core::sync::atomic::compiler_fence(core::sync::atomic::Ordering::SeqCst);
+        unsafe { core::arch::asm!("fence rw, rw", options(nostack, preserves_flags)) };
+        core::sync::atomic::compiler_fence(core::sync::atomic::Ordering::SeqCst);
     }
 
     /// Data Synchronization Barrier
@@ -587,6 +595,9 @@ mod inner {
     /// Placeholder function to do nothing
     pub fn nop() {}
 
+    /// Placeholder function to emit a data memory barrier
+    pub fn dmb() {}
+
     /// Placeholder function to emit a data synchronisation barrier
     pub fn dsb() {}
 
@@ -631,9 +642,9 @@ mod inner {
 
 #[doc(inline)]
 pub use inner::{
-    delay, dsb, enable_coprocessors, interrrupt_is_pending, interrupt_disable, interrupt_enable,
-    interrupt_is_enabled, interrupt_mask, interrupt_pend, interrupt_unmask, interrupts_enabled,
-    nop, sev, wfe, wfi,
+    delay, dmb, dsb, enable_coprocessors, interrrupt_is_pending, interrupt_disable,
+    interrupt_enable, interrupt_is_enabled, interrupt_mask, interrupt_pend, interrupt_unmask,
+    interrupts_enabled, nop, sev, wfe, wfi,
 };
 
 /// Run the closure without interrupts
