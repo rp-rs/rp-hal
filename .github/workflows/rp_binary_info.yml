@@ -54,15 +54,18 @@ jobs:
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.88
+          components: clippy
       - name: Install cargo-hack
         run: |
           curl -sSL https://github.com/taiki-e/cargo-hack/releases/download/v0.6.17/cargo-hack-x86_64-unknown-linux-gnu.tar.gz | tar xvzf - -C ~/.cargo/bin
       - name: Build on MSRV
         run: cd ${PACKAGE} && cargo hack build --optional-deps --each-feature
+      - name: Clippy on MSRV
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cd ${PACKAGE} && cargo clippy
   fmt:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -72,12 +75,10 @@ jobs:
         run: cd ${PACKAGE} && cargo fmt -- --check
   clippy:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - name: Run cargo clippy
+      - name: Clippy on stable
         run: cd ${PACKAGE} && cargo clippy

@@ -49,12 +49,15 @@ jobs:
         with:
           toolchain: 1.88
           target: ${{ env.TARGET }}
+          components: clippy
       - name: Build on MSRV
         run: cd ${PACKAGE} && cargo build 
+      - name: Clippy on MSRV
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cd ${PACKAGE} && cargo clippy
   fmt:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -64,13 +67,11 @@ jobs:
         run: cd ${PACKAGE} && cargo fmt -- --check
   clippy:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           target: ${{ env.TARGET }}
           components: clippy
-      - name: Run cargo clippy
+      - name: Clippy on stable
         run: cd ${PACKAGE} && cargo clippy
