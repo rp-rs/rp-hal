@@ -39,7 +39,7 @@ runner = "picotool load --update --verify --execute -t elf"
 #
 # The FPU is enabled by default, and float function arguments use FPU
 # registers.
-[target.thumbv8m.main-none-eabihf]
+[target."thumbv8m.main-none-eabihf"]
 # Pass some extra options to rustc, some of which get passed on to the linker.
 #
 # * linker argument --nmagic turns off page alignment of sections (which saves
