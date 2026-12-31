@@ -48,10 +48,13 @@ impl RpSpinlockCs {
                 // Need to disable interrupts to ensure that we will not deadlock
                 // if an interrupt enters critical_section::Impl after we acquire the lock
                 crate::arch::interrupt_disable();
-                // Ensure the compiler doesn't re-order accesses and violate safety here
+                // Ensure the compiler doesn't re-order the spinlock claim before disabling interrupts
                 core::sync::atomic::compiler_fence(Ordering::SeqCst);
                 // Read the spinlock reserved for `critical_section`
                 if let Some(lock) = crate::sio::Spinlock31::try_claim() {
+                    // Match pico-sdk `__mem_fence_acquire()` (`dmb` on Arm / `fence rw, rw` on RISC-V)
+                    // so critical-section memory accesses cannot be reordered before spinlock claim
+                    crate::arch::dmb();
                     // We just acquired the lock.
                     // 1. Forget it, so we don't immediately unlock
                     core::mem::forget(lock);
@@ -76,8 +79,9 @@ impl RpSpinlockCs {
             // No, it wasn't owned at the start of this `critical_section`, so this core no longer owns it.
             // Set `LOCK_OWNER` back to `LOCK_UNOWNED` to ensure the next critical section tries to obtain the spinlock instead
             LOCK_OWNER.store(LOCK_UNOWNED, Ordering::Relaxed);
-            // Ensure the compiler doesn't re-order accesses and violate safety here
-            core::sync::atomic::compiler_fence(Ordering::SeqCst);
+            // Match pico-sdk `__mem_fence_release()` (`dmb` on Arm / `fence rw, rw` on RISC-V)
+            // so critical-section memory accesses are ordered before releasing the hardware spinlock
+            crate::arch::dmb();
             // Release the spinlock to allow others to enter critical_section again
             crate::sio::Spinlock31::release();
             // Re-enable interrupts if they were enabled when we first called acquire()
