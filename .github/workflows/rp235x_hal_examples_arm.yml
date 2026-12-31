@@ -4,14 +4,15 @@ env:
   PACKAGE: rp235x-hal-examples
   TARGET: thumbv8m.main-none-eabihf
 jobs:
-  build:
+  stable-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           target: ${{ env.TARGET }}
-      - name: Build
+          components: clippy
+      - name: Build on stable
         run: cd ${PACKAGE} && cargo build --target=${TARGET}
       - name: Install picotool
         run: |
@@ -21,6 +22,8 @@ jobs:
           sudo apt-get install -y picotool
       - name: Test picotool
         run: picotool info ${PACKAGE}/target/${TARGET}/debug/binary-info-demo -t elf -a | tee /dev/stderr | grep -q RP2350
+      - name: Clippy on stable
+        run: cd ${PACKAGE} && cargo clippy --target=${TARGET}
   udeps:
     runs-on: ubuntu-24.04
     steps:
@@ -34,8 +37,7 @@ jobs:
           curl -sSL https://github.com/est31/cargo-udeps/releases/download/v0.1.55/cargo-udeps-v0.1.55-x86_64-unknown-linux-gnu.tar.gz | tar xvzf - --strip-components=2 -C ~/.cargo/bin ./cargo-udeps-v0.1.55-x86_64-unknown-linux-gnu/cargo-udeps
       - name: Run cargo-udeps
         run: cd ${PACKAGE} && cargo udeps --target=${TARGET}
-  msrv:
-    name: Verify build on MSRV
+  msrv-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -65,13 +67,3 @@ jobs:
           components: rustfmt
       - name: Check format
         run: cd ${PACKAGE} && cargo fmt -- --check
-  clippy:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          target: ${{ env.TARGET }}
-          components: clippy
-      - name: Clippy on stable
-        run: cd ${PACKAGE} && cargo clippy --target=${TARGET}
