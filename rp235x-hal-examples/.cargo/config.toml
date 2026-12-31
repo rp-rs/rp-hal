@@ -28,7 +28,7 @@ target = "thumbv8m.main-none-eabihf"
 #
 # The FPU is enabled by default, and float function arguments use FPU
 # registers.
-[target.thumbv8m.main-none-eabihf]
+[target."thumbv8m.main-none-eabihf"]
 # Pass some extra options to rustc, some of which get passed on to the linker.
 #
 # * linker argument --nmagic turns off page alignment of sections (which saves
@@ -56,7 +56,7 @@ runner = "picotool load -u -v -x -t elf"
 # The FPU is disabled by default, and float function arguments use integer
 # registers. Only useful for making the `float_test` example give really bad
 # results on the `f32` benchmark.
-[target.thumbv8m.main-none-eabi]
+[target."thumbv8m.main-none-eabi"]
 # Pass some extra options to rustc. See above for descriptions.
 rustflags = [
     "-C", "link-arg=--nmagic",
