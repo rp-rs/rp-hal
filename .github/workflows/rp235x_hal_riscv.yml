@@ -69,6 +69,7 @@ jobs:
         with:
           toolchain: 1.88
           target: ${{ env.TARGET }}
+          components: clippy
       - name: Install cargo-hack
         run: |
           curl -sSL https://github.com/taiki-e/cargo-hack/releases/download/v0.6.17/cargo-hack-x86_64-unknown-linux-gnu.tar.gz | tar xvzf - -C ~/.cargo/bin

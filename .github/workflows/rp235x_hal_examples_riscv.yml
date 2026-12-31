@@ -33,6 +33,7 @@ jobs:
         with:
           toolchain: 1.88
           target: ${{ env.TARGET }}
+          components: clippy
       - name: Build on MSRV
         run: |
           cd ${PACKAGE}
