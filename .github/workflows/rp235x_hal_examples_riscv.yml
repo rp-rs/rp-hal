@@ -4,22 +4,29 @@ env:
   PACKAGE: rp235x-hal-examples
   TARGET: riscv32imac-unknown-none-elf
 jobs:
-  build:
+  stable-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           target: ${{ env.TARGET }}
-      - name: Build
+          components: clippy
+      - name: Build on stable
         run: |
           cd ${PACKAGE}
           cat riscv_examples.txt | while read example; do
             echo "Building $example"
             cargo build --target=${TARGET} --bin $example
           done
-  msrv:
-    name: Verify build on MSRV
+      - name: Clippy on stable
+        run: |
+          cd ${PACKAGE}
+          cat riscv_examples.txt | while read example; do
+            echo "Checking $example"
+            cargo clippy --target=${TARGET} --bin $example
+          done
+  msrv-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -33,6 +40,7 @@ jobs:
         with:
           toolchain: 1.88
           target: ${{ env.TARGET }}
+          components: clippy
       - name: Build on MSRV
         run: |
           cd ${PACKAGE}
@@ -40,10 +48,18 @@ jobs:
             echo "Building $example"
             cargo build --target=${TARGET} --bin $example
           done
+      - name: Clippy on MSRV
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cd ${PACKAGE}
+          cat riscv_examples.txt | while read example; do
+            echo "Checking $example"
+            cargo clippy --target=${TARGET} --bin $example
+          done
+
   fmt:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -51,20 +67,3 @@ jobs:
           components: rustfmt
       - name: Check format
         run: cd ${PACKAGE} && cargo fmt -- --check
-  clippy:
-    runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          target: ${{ env.TARGET }}
-          components: clippy
-      - name: Run cargo clippy
-        run: |
-          cd ${PACKAGE}
-          cat riscv_examples.txt | while read example; do
-            echo "Checking $example"
-            cargo clippy --target=${TARGET} --bin $example
-          done

@@ -4,20 +4,25 @@ env:
   PACKAGE: rp235x-hal
   TARGET: thumbv8m.main-none-eabihf
 jobs:
-  build:
+  stable-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           target: ${{ env.TARGET }}
+          components: clippy
       - name: Install cargo-hack
         run: |
           curl -sSL https://github.com/taiki-e/cargo-hack/releases/download/v0.6.17/cargo-hack-x86_64-unknown-linux-gnu.tar.gz | tar xvzf - -C ~/.cargo/bin
-      - name: Build rp235x-hal
+      - name: Build rp235x-hal on stable
         run: cd ${PACKAGE} && cargo hack build --optional-deps --each-feature --target=${TARGET}
-      - name: Build rp235x-hal-macros
+      - name: Build rp235x-hal-macros on stable
         run: cd ${PACKAGE}-macros && cargo hack build --optional-deps --each-feature
+      - name: Clippy rp235x-hal on stable
+        run: cd ${PACKAGE} && cargo clippy --target=${TARGET}
+      - name: Clippy rp235x-hal-macros on stable
+        run: cd ${PACKAGE}-macros && cargo clippy
   test:
     runs-on: ubuntu-24.04
     steps:
@@ -54,8 +59,7 @@ jobs:
         run: cd ${PACKAGE} && cargo hack udeps --optional-deps --each-feature --target=${TARGET}
       - name: Run cargo-udeps on rp235x-hal-macros
         run: cd ${PACKAGE}-macros && cargo hack udeps --optional-deps --each-feature
-  msrv:
-    name: Verify build on MSRV
+  msrv-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -69,17 +73,24 @@ jobs:
         with:
           toolchain: 1.88
           target: ${{ env.TARGET }}
+          components: clippy
       - name: Install cargo-hack
         run: |
           curl -sSL https://github.com/taiki-e/cargo-hack/releases/download/v0.6.17/cargo-hack-x86_64-unknown-linux-gnu.tar.gz | tar xvzf - -C ~/.cargo/bin
-      - name: Build rp235x-hal (on MSRV)
+      - name: Build rp235x-hal on MSRV
         run: cd ${PACKAGE} && cargo hack build --optional-deps --each-feature --target=${TARGET}
-      - name: Build rp235x-hal-macros (on MSRV)
+      - name: Build rp235x-hal-macros on MSRV
         run: cd ${PACKAGE}-macros && cargo hack build --optional-deps --each-feature
+      - name: Clippy rp235x-hal on MSRV
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cd ${PACKAGE} && cargo clippy --target=${TARGET}
+      - name: Clippy rp235x-hal-macros on MSRV
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cd ${PACKAGE}-macros && cargo clippy
   fmt:
     runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -89,15 +100,3 @@ jobs:
         run: cd ${PACKAGE} && cargo fmt -- --check
       - name: Check format of rp235x-hal-macros
         run: cd ${PACKAGE}-macros && cargo fmt -- --check
-  clippy:
-    runs-on: ubuntu-24.04
-    env:
-      RUSTFLAGS: "-D warnings"
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          target: ${{ env.TARGET }}
-          components: clippy
-      - name: Run cargo clippy
-        run: cd ${PACKAGE} && cargo clippy --target=${TARGET}
