@@ -6,7 +6,7 @@ keywords = ["embedded", "raspberry-pi", "rp2040", "rp235x", "picotool"]
 license = "MIT OR Apache-2.0"
 name = "rp-binary-info"
 repository = "https://github.com/rp-rs/rp-hal"
-rust-version = "1.82"
+rust-version = "1.88"
 version = "0.1.2"
 
 [features]

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### MSRV
+
+The Minimum-Supported Rust Version (MSRV) for the next release is 1.88
+
+- Bump MSRV to 1.88 because the crate `heapless` (used in our examples and tests) requires it.
+
 ### Changed
 
 - `rom_data`: the buffer and region sizes of `flash_op`, `flash_op_ns`, `chain_image` and `explicit_buy` are now `usize`, like the other size arguments. - #1022 @YORROY123
@@ -19,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### MSRV
 
-The Minimum-Supported Rust Version (MSRV) for the next release is 1.82
+The Minimum-Supported Rust Version (MSRV) for this release is 1.82
 
 - Bump MSRV to 1.82 because the crate `indexmap` (an indirect build-depencency) requires it.
 
@@ -53,7 +59,7 @@ The Minimum-Supported Rust Version (MSRV) for the next release is 1.82
 
 ### MSRV
 
-The Minimum-Supported Rust Version (MSRV) for the next release is 1.79
+The Minimum-Supported Rust Version (MSRV) for this release is 1.79
 
 - Bump MSRV to 1.79 to enable inline\_const, used for static asserts.
 
